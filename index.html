@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="assets/css/theme.css" />
   <link rel="stylesheet" href="assets/css/index.css" />
   <script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+{ "imports": { "three": "./assets/js/vendor/three.module.js" } }
 </script>
 </head>
 
@@ -79,7 +79,7 @@
   </div>
 
   <script>
-    /* boot overlay: hide when the 3D scene is ready, surface a hint if CDN is blocked */
+    /* boot overlay: hide when the 3D scene is ready, surface a hint if the scene import fails */
     (function () {
       var boot = document.getElementById('boot');
       var span = boot.querySelector('span');
@@ -87,9 +87,9 @@
       var iv = setInterval(function () {
         tries++;
         if (window.__sceneReady) { clearInterval(iv); return; }
-        if (tries > 40) {   /* ~8s — likely offline / CDN blocked */
+        if (tries > 40) {   /* ~8s — likely a local module import error */
           clearInterval(iv);
-          span.textContent = 'THREE.JS FAILED TO LOAD — CHECK NETWORK & REFRESH';
+          span.textContent = '3D SCENE FAILED TO LOAD — CHECK CONSOLE & REFRESH';
           span.style.color = '#ff7a6e';
         }
       }, 200);
