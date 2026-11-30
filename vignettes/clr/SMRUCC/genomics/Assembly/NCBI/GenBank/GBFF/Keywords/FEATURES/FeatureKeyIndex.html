@@ -22,7 +22,9 @@
 
         <h3>Description</h3>
 
-        <p>按照feature的类型名称进行分组索引</p>
+        <p>按照位点类型名称(feature key)分组的索引。</p>
+
+<p>对于人基因组的一条染色体记录而言，位点的数量可以达到4万个以上， 按照类型分组之后，<a href="cref:M:SMRUCC.genomics.Assembly.NCBI.GenBank.GBFF.Keywords.FEATURES.FEATURES.Query(System.String,SMRUCC.genomics.Assembly.NCBI.GenBank.GBFF.Keywords.FEATURES.FeatureQualifiers,System.String)">FEATURES.Query()</a>以及<a href="cref:M:SMRUCC.genomics.Assembly.NCBI.GenBank.GBFF.Keywords.FEATURES.FEATURES.ListFeatures(System.String)">FEATURES.ListFeatures()</a> 只需要扫描目标类型的位点，而不是整个列表。</p>
 
         <h3>Declare</h3>        
 
@@ -30,7 +32,9 @@
             <code id="clr_ts">
 # namespace SMRUCC.genomics.Assembly.NCBI.GenBank.GBFF.Keywords.FEATURES
 export class FeatureKeyIndex {
-   # 索引之中所出现过的全部feature类型
+   # 位点类型的数量
+   Count: integer;
+   # 索引之中所包含的位点类型名称
    Keys: <a href="/vignettes/clr/System/String.html">iterates(String)</a>;
 }
 </code>

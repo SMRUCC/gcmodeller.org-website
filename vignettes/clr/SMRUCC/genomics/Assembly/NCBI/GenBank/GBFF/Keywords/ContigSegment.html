@@ -22,7 +22,12 @@
 
         <h3>Description</h3>
 
-        <p><code>CONTIG</code>段之中的一个片段</p>
+        <p><code>CONTIG</code>段之中的一个片段。</p>
+
+<p>形如:</p>
+
+
+<pre><code> CONTIG      join(gap(10000),NT_077402.3:1..197666,gap(50000),NT_077402.3:247666..500000)</code></pre>
 
         <h3>Declare</h3>        
 
@@ -30,18 +35,16 @@
             <code id="clr_ts">
 # namespace SMRUCC.genomics.Assembly.NCBI.GenBank.GBFF.Keywords
 export class ContigSegment {
-   # 片段所引用的记录的编号(<code>gap</code>片段为<code>Nothing</code>)
+   # 片段所属的记录的编号(<code>gap</code>片段为空)
    Accession: string;
-   # 片段在引用记录之中的结束位置(包含)
-   Ends: integer;
-   # gap片段的长度
+   # <code>gap</code>片段的长度(仅当<a href="cref:P:SMRUCC.genomics.Assembly.NCBI.GenBank.GBFF.Keywords.ContigSegment.IsGap">ContigSegment.IsGap</a>=<code>True</code>的时候有效)
    GapLength: integer;
-   # 这个片段是否为一个gap
+   # 这个片段是否为一个<code>gap</code>(即未知的序列区域)
    IsGap: boolean;
-   # 片段所占据的序列长度
+   Left: integer;
+   # 片段所包含的碱基数量
    Length: integer;
-   # 片段在引用记录之中的起始位置(从1开始)
-   Start: integer;
+   Right: integer;
 }
 </code>
         </pre>

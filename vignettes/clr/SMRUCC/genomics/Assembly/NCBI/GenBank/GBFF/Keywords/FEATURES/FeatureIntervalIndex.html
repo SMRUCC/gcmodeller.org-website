@@ -22,9 +22,11 @@
 
         <h3>Description</h3>
 
-        <p>feature 的位置区间索引。</p>
+        <p>位点的位置区间索引。</p>
 
-<p>索引内部按照位点的起始位置进行排序，并且预先计算了"前缀最大结束位置"， 从而可以将<a href="cref:M:SMRUCC.genomics.Assembly.NCBI.GenBank.GBFF.Keywords.FEATURES.FEATURES.GetByLocation(SMRUCC.genomics.ComponentModel.Loci.NucleotideLocation)">FEATURES.GetByLocation()</a>的线性扫描查询(<code>O(n)</code>) 优化为区间树的二分查询(<code>O(log n + k)</code>)。</p>
+<p>旧版本的<code>GetByLocation</code>是对整个位点列表进行线性扫描(<code>O(n)</code>)， 对于人基因组这种具有数万个位点的染色体记录而言，每一次区间查询都是极其昂贵的。</p>
+
+<p>这里的实现是: 按照位点的起始位置排序，同时维护一个"前缀最大终止位置"的数组， 于是区间查询可以通过两次二分查找定位到候选的位点范围，复杂度为<code>O(log n + k)</code>， 其中<code>k</code>为实际重叠的位点数量。额外的内存开销约为<code>n*(8+4)</code>字节。</p>
 
         <h3>Declare</h3>        
 
@@ -32,7 +34,7 @@
             <code id="clr_ts">
 # namespace SMRUCC.genomics.Assembly.NCBI.GenBank.GBFF.Keywords.FEATURES
 export class FeatureIntervalIndex {
-   # 索引之中的feature数量
+   # 索引之中的位点数量
    Count: integer;
 }
 </code>

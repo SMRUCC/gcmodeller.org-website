@@ -22,11 +22,7 @@
 
         <h3>Description</h3>
 
-        <p><code>CONTIG</code>段: 描述<code>CON</code>类型的记录(例如人基因组的染色体记录)是由哪些片段拼接而成的。</p>
-
-
-<pre><code> CONTIG      join(gap(10000),NT_077402.3:1..197666,gap(50000),
-             NT_077402.3:247666..432346)</code></pre>
+        <p><code>CONTIG</code>段: 对于<code>CON</code>(constructed)类型的记录(例如人基因组的染色体记录)， 这个字段描述了序列是由哪些片段拼接而成的。</p>
 
         <h3>Declare</h3>        
 
@@ -34,11 +30,11 @@
             <code id="clr_ts">
 # namespace SMRUCC.genomics.Assembly.NCBI.GenBank.GBFF.Keywords
 export class CONTIG extends <a href="/vignettes/clr/SMRUCC/genomics/Assembly/NCBI/GenBank/GBFF/Keywords/KeyWord.html">KeyWord</a> {
-   # 片段之中所包含的gap的数量
-   GapCount: integer;
-   # 组成这个记录的片段列表
+   # 是否含有未知序列(gap)的片段
+   HasGap: boolean;
+   # 组成序列的全部片段
    Segments: <a href="/vignettes/clr/SMRUCC/genomics/Assembly/NCBI/GenBank/GBFF/Keywords/ContigSegment.html">ContigSegment[]</a>;
-   # 由这些片段所拼接出来的序列的总长度
+   # 全部片段所拼接出来的序列的总长度
    TotalLength: integer;
 }
 </code>

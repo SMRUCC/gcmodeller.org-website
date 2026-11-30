@@ -22,9 +22,14 @@
 
         <h3>Description</h3>
 
-        <p><code>PRIMARY</code>段: WGS主记录以及RefSeq记录之中用于描述组件参考序列的字段。</p>
+        <p><code>PRIMARY</code>段: WGS主记录(例如<code>NZ_XXXX000000</code>)之中的组成部分列表。</p>
 
-<p>这个字段在不同的NCBI数据版本之中具有不同的形式，所以这里保留原始的文本行， 只解析出第一个字段作为名称，从而保证解析之后再写出的往返保真性。</p>
+<p>形如:</p>
+
+
+<pre><code> PRIMARY     TSA: RefSeq assembly WGS master record
+             AEXXXX01.1: 1-1000
+             AEXXXX02.1: 1-2000</code></pre>
 
         <h3>Declare</h3>        
 
@@ -32,12 +37,12 @@
             <code id="clr_ts">
 # namespace SMRUCC.genomics.Assembly.NCBI.GenBank.GBFF.Keywords
 export class PRIMARY extends <a href="/vignettes/clr/SMRUCC/genomics/Assembly/NCBI/GenBank/GBFF/Keywords/KeyWord.html">KeyWord</a> {
-   # 这个字段的原始文本行
+   # 段的描述信息(第一行之中字段名之后的内容)
+   Description: string;
+   # 原始的文本行(用于写出的时候保证与原始的文本一致)
    Lines: string;
-   # 字段值的第一个词元
-   Name: string;
-   # 字段的完整值(多行的情况下会自动使用空格连接起来)
-   Value: string;
+   # 引用列表
+   References: string;
 }
 </code>
         </pre>
