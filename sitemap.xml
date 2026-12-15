@@ -56,24 +56,6 @@
     <priority>0.78</priority>
   </url>
   <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/CataProFeatureSet.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.78</priority>
-  </url>
-  <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/CataProT5Model.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.78</priority>
-  </url>
-  <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/ProteinTools/ProteinOptimizer/ProteinOptimizerSession.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.78</priority>
-  </url>
-  <url>
     <loc>https://gcmodeller.org/vignettes/clr/System/Enum.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
@@ -98,9 +80,15 @@
     <priority>0.77</priority>
   </url>
   <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/CataProTrainedModels.html</loc>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/CataProFeatureSet.html</loc>
     <lastmod>2026-12-15</lastmod>
-    <changefreq>hourly</changefreq>
+    <changefreq>daily</changefreq>
+    <priority>0.77</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/ProteinTools/ProteinOptimizer/ProteinOptimizerSession.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
     <priority>0.77</priority>
   </url>
   <url>
@@ -332,6 +320,18 @@
     <priority>0.77</priority>
   </url>
   <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/CataProT5Model.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.76</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/CataProTrainedModels.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.76</priority>
+  </url>
+  <url>
     <loc>https://gcmodeller.org/docs.html</loc>
     <lastmod>2026-09-12</lastmod>
     <changefreq>monthly</changefreq>
@@ -392,12 +392,6 @@
     <priority>0.73</priority>
   </url>
   <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/ProteinTools/ProteinOptimizer/Reporting/OptimizerHistory.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.73</priority>
-  </url>
-  <url>
     <loc>https://gcmodeller.org/vignettes/comparative_toolkit/pangenome.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -428,33 +422,9 @@
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/Models/KineticMlp.html</loc>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/ProteinTools/ProteinOptimizer/Reporting/OptimizerHistory.html</loc>
     <lastmod>2026-12-15</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.72</priority>
-  </url>
-  <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/Models/Official/OfficialKineticHead.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.72</priority>
-  </url>
-  <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/Models/Official/OfficialModelSet.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.72</priority>
-  </url>
-  <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/ProteinTools/ProteinOptimizer/Reporting/ProteinOptimizationResult.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.72</priority>
-  </url>
-  <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/ProteinTools/ProteinOptimizer/Reporting/ProteinVariantResult.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>hourly</changefreq>
+    <changefreq>daily</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
@@ -488,6 +458,30 @@
     <priority>0.71</priority>
   </url>
   <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/Models/KineticMlp.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.71</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/Models/Official/OfficialKineticHead.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.71</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/ProteinTools/ProteinOptimizer/Reporting/ProteinOptimizationResult.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.71</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/ProteinTools/ProteinOptimizer/Reporting/ProteinVariantResult.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.71</priority>
+  </url>
+  <url>
     <loc>https://gcmodeller.org/vignettes/metagenomics_kit/OTU_table.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -506,45 +500,9 @@
     <priority>0.71</priority>
   </url>
   <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/Features/MolT5EncoderProvider.html</loc>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/Models/Official/OfficialModelSet.html</loc>
     <lastmod>2026-12-15</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.70</priority>
-  </url>
-  <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/Features/ProtT5EncoderProvider.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.70</priority>
-  </url>
-  <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/Models/ActivityCorrectionModel.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.70</priority>
-  </url>
-  <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/Models/Official/OfficialActivityHead.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.70</priority>
-  </url>
-  <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/ProteinTools/ProteinOptimizer/Fitness/CataProScore.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.70</priority>
-  </url>
-  <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/ProteinTools/ProteinOptimizer/Optimization/ProteinOptimizerOptions.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.70</priority>
-  </url>
-  <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/ProteinTools/ProteinOptimizer/Optimization/ResidueMutation.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>hourly</changefreq>
+    <changefreq>daily</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
@@ -594,6 +552,54 @@
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/Features/MolT5EncoderProvider.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.69</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/Features/ProtT5EncoderProvider.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.69</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/Models/ActivityCorrectionModel.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.69</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/Models/Official/OfficialActivityHead.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.69</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/ProteinTools/ProteinOptimizer/Algorithms/ProteinOptimizerAlgorithm.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.69</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/ProteinTools/ProteinOptimizer/Fitness/CataProScore.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.69</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/ProteinTools/ProteinOptimizer/Optimization/ProteinOptimizerOptions.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.69</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/ProteinTools/ProteinOptimizer/Optimization/ResidueMutation.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.69</priority>
   </url>
   <url>
     <loc>https://gcmodeller.org/vignettes/clr/System/Double.html</loc>
@@ -713,6 +719,12 @@
     <loc>https://gcmodeller.org/vignettes/annotationKit/OBO.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.67</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/ProteinTools/ProteinOptimizer/Algorithms/IProteinOptimizer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
     <priority>0.67</priority>
   </url>
   <url>
@@ -2570,12 +2582,6 @@
     <priority>0.61</priority>
   </url>
   <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/ProteinTools/ProteinOptimizer/Algorithms/ProteinOptimizerAlgorithm.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.61</priority>
-  </url>
-  <url>
     <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/VirtualCellular/Data/AssemblyOptions.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
@@ -4095,12 +4101,6 @@
   </url>
   <url>
     <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/metaTraits/Traitar/Modules/TraitTrainingSet.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.58</priority>
-  </url>
-  <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/ProteinTools/ProteinOptimizer/Algorithms/IProteinOptimizer.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.58</priority>
@@ -7466,12 +7466,6 @@
     <priority>0.55</priority>
   </url>
   <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/GCModeller/ModellingEngine/Dynamics/Definitions/NucleicAcid.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.55</priority>
-  </url>
-  <url>
     <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/GCModeller/Workbench/Knowledge_base/NCBI/PubMed/PubDate.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
@@ -8169,12 +8163,6 @@
   </url>
   <url>
     <loc>https://gcmodeller.org/vignettes/rnaseq/gene_quantification/convert_to_tpm.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.55</priority>
-  </url>
-  <url>
-    <loc>https://gcmodeller.org/vignettes/rnaseq/gene_quantification/counts_matrix.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.55</priority>
@@ -9062,6 +9050,12 @@
     <priority>0.54</priority>
   </url>
   <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/GCModeller/ModellingEngine/Dynamics/Definitions/NucleicAcid.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.54</priority>
+  </url>
+  <url>
     <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/GCModeller/Workbench/ExperimentDesigner/ImpactResult.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
@@ -9567,6 +9561,12 @@
   </url>
   <url>
     <loc>https://gcmodeller.org/vignettes/rnaseq/FastQ/write.fastq.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.54</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/rnaseq/gene_quantification/counts_matrix.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.54</priority>
@@ -12554,12 +12554,6 @@
     <priority>0.51</priority>
   </url>
   <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/GCModeller/Workbench/Knowledge_base/NCBI/BITS/BookMeta.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.51</priority>
-  </url>
-  <url>
     <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/GCModeller/Workbench/Knowledge_base/NCBI/BITS/bookPartMeta.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
@@ -13029,6 +13023,12 @@
   </url>
   <url>
     <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/GCModeller/Workbench/Knowledge_base/NCBI/BITS/bookId.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.50</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/GCModeller/Workbench/Knowledge_base/NCBI/BITS/BookMeta.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.50</priority>
@@ -14504,12 +14504,6 @@
     <priority>0.47</priority>
   </url>
   <url>
-    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Interops/NBCR/MEME_Suite/DocumentFormat/XmlOutput/MEME/ScannedSitesSummary+ScannedSite+ScannedSite.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.47</priority>
-  </url>
-  <url>
     <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Interops/NBCR/MEME_Suite/DocumentFormat/XmlOutput/MEME/ScannedSitesSummary+ScannedSite.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
@@ -15081,6 +15075,12 @@
   </url>
   <url>
     <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Interops/NBCR/MEME_Suite/DocumentFormat/XmlOutput/MEME/Motif+ContributingSite+LetterRef.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.46</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Interops/NBCR/MEME_Suite/DocumentFormat/XmlOutput/MEME/ScannedSitesSummary+ScannedSite+ScannedSite.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.46</priority>
