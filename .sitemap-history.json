@@ -8329,6 +8329,12 @@
       1797668724
     ]
   },
+  "https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Data/RCSB/PDB/WebServices/AlphaFold/EntrySummary.html": {
+    "md5": "ddc2d09b0fbededc7727e8acb3783d0b",
+    "timestamp": [
+      1797685605
+    ]
+  },
   "https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Data/Reactome/Hierarchy.html": {
     "md5": "46dfd38490f15daa21ef31afea1930d8",
     "timestamp": [
@@ -10928,6 +10934,36 @@
       1793611443
     ]
   },
+  "https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/MoleculeKit/AlphaFold3/Af3Options.html": {
+    "md5": "8a7164ecc1ac27f3769d04e6671e6d93",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/MoleculeKit/AlphaFold3/Af3Result.html": {
+    "md5": "2e6ea2177a5ce8ca11d7afd26d83c10a",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/MoleculeKit/AlphaFold3/Af3Sample.html": {
+    "md5": "4f1512422a5f9db19c2b81ff51270809",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/MoleculeKit/AlphaFold3/Af3Sequence.html": {
+    "md5": "a7745da40146076a45f097a3743854d4",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/MoleculeKit/AlphaFold3/Ccd/StandardProteinCcd.html": {
+    "md5": "f8157a88b63c6502dc068517a9340a45",
+    "timestamp": [
+      1797685605
+    ]
+  },
   "https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/MoleculeKit/ProteinStructureView/ProteinScene.html": {
     "md5": "ae9159e100264c00ab38deaac05b4158",
     "timestamp": [
@@ -12264,6 +12300,12 @@
     "md5": "c19682e303820f0c02e8bff922df7672",
     "timestamp": [
       1788097339
+    ]
+  },
+  "https://gcmodeller.org/vignettes/clr/molecular_kit/Af3StructureComparison.html": {
+    "md5": "f14f1f2ed40c0e43a6d83b3eedb757b0",
+    "timestamp": [
+      1797685605
     ]
   },
   "https://gcmodeller.org/vignettes/clr/rnaseq/AssembleResult.html": {
@@ -13797,7 +13839,7 @@
     ]
   },
   "https://gcmodeller.org/vignettes/index.html": {
-    "md5": "da808f88489c9ad36e0f4f757105fa91",
+    "md5": "49041aad11d763da4ec11bb63857645d",
     "timestamp": [
       1788097339,
       1788097523,
@@ -13816,7 +13858,8 @@
       1793808469,
       1796027842,
       1797327705,
-      1797668724
+      1797668724,
+      1797685605
     ]
   },
   "https://gcmodeller.org/vignettes/kb/mesh.html": {
@@ -15294,6 +15337,162 @@
     "timestamp": [
       1793611443,
       1797328325
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3.html": {
+    "md5": "3e059de18ae0b4a7ae52953132157e4b",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_alphafold_entry.html": {
+    "md5": "3e8a216cae90f45d414d7608d7dbb668",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_ccd_load.html": {
+    "md5": "e648ffb4e8ec855ab592bc19e56ff9e3",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_ccd_table.html": {
+    "md5": "b2fae082abc7054368eefc9d445015a5",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_compare_pdb.html": {
+    "md5": "c7a75da14732a5caa074df5d434131a4",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_download_alphafold_model.html": {
+    "md5": "924e80a7236fcd0807b26e63e4a4213e",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_download_rcsb_pdb.html": {
+    "md5": "0afd9a5c1c4f43252415a7eabbe72f42",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_options.html": {
+    "md5": "c9bbba8d9207bd8eeab874d1776df31e",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_pdb_sequence.html": {
+    "md5": "807348868cf4d58584e6c44ff48a37a4",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_predict.html": {
+    "md5": "a9910a1998d3e84b91d527c8cbb2a72a",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_predict_fasta.html": {
+    "md5": "cb7c45e138feceab9724bf64f5c6babd",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_predict_pdb.html": {
+    "md5": "62aef3cd5be6c22d4ef8c2a40efcf942",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_predict_sequence.html": {
+    "md5": "e1ff41003d7c39c76cd899e97756f347",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_primary.html": {
+    "md5": "10d123c2ba8ad6af73318385ad72955e",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_result_info.html": {
+    "md5": "cca4e3634b4b57fd1ad356d5b9dd6b30",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_sample_metrics.html": {
+    "md5": "562f08f59372772bdc7e7d04d0620586",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_sample_pdb.html": {
+    "md5": "13b57f633127bd9db4ffaf75dfe1f934",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_sample_save_pdb.html": {
+    "md5": "85afd5dc1f23fc40d92512f427bd5365",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_samples.html": {
+    "md5": "a431c44396ef3bdab76499fbc8d782fd",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_save_pdb.html": {
+    "md5": "a31e08e29f2504e03d7ecf3a0795e466",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_sequence.html": {
+    "md5": "6ae09e9b36d4853f982ac67eb6c49e13",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_sequence_from_fasta.html": {
+    "md5": "de96b470893f3a3f3b0c3c5efbb9177e",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_sequence_from_fasta_text.html": {
+    "md5": "5729868ffaa181e6576b932f2776515f",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_sequence_from_pdb.html": {
+    "md5": "e868bfd7cb683850dd57a6ad1a743086",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_three_letter_names.html": {
+    "md5": "34f7fcd15e0d125e172c82429f7b84bf",
+    "timestamp": [
+      1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_to_fasta.html": {
+    "md5": "2f2e98da2a8d89df709ef99910eeadb1",
+    "timestamp": [
+      1797685605
     ]
   },
   "https://gcmodeller.org/vignettes/molecular_kit/docking.html": {
