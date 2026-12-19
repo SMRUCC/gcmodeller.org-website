@@ -47,7 +47,7 @@ const NODES = [
     name: "Neural Networks",
     tag: "AI",
     hub: false,
-    desc: "Graph and neural models — GNN, LNN, neural ODEs — learn the hidden logic of living systems directly from high-throughput measurements.",
+    desc: "Graph, transformer, spiking and neuro-fuzzy models learn regulatory logic and perturbation responses from high-throughput measurements.",
   },
   {
     name: "Genome Annotation",
@@ -101,7 +101,68 @@ const NODES = [
     name: "R# Language",
     tag: "Interface",
     hub: true,
-    desc: "A dynamic scripting language for scientific computing — the single interface that drives every GCModeller workflow.",
+    desc: "A dynamic scripting language for scientific computing — scripts GCModeller's compiled .NET libraries through dedicated API kits, alongside CLI and direct .NET entry points.",
+  },
+  /* ---------- codebase capability nodes ---------- */
+  {
+    name: "Sequence Analysis",
+    tag: "Algorithms",
+    hub: false,
+    desc: "Managed multiple-sequence alignment, homology search and HMMER/Pfam domain annotation from the SequenceToolkit and seqtoolkit libraries.",
+  },
+  {
+    name: "Comparative Genomics",
+    tag: "Genomics",
+    hub: false,
+    desc: "Genome signatures, gwANI, SNP extraction, pangenomes, operon prediction and synteny maps for comparing genomes and plasmids.",
+  },
+  {
+    name: "CRISPR & Motifs",
+    tag: "Annotation",
+    hub: false,
+    desc: "CRISPR locus detection, motif discovery and PWM scanning, sequence logos, primer design and transcription-factor footprint models.",
+  },
+  {
+    name: "Protein Structure",
+    tag: "Structure",
+    hub: false,
+    desc: "PDB/mmCIF and SMILES structure handling, TrRosetta-style folding and single-chain AlphaFold3 inference with externally supplied weights.",
+  },
+  {
+    name: "Molecular Docking",
+    tag: "Modelling",
+    hub: false,
+    desc: "MiniDock Vina-style scoring, pose search and simplified MM-GBSA components for structure-based molecular design.",
+  },
+  {
+    name: "Retrosynthesis",
+    tag: "Design",
+    hub: false,
+    desc: "RetroPath-style retrosynthetic route search with SMARTS reaction rules, beam search and thermodynamic/enzyme scoring.",
+  },
+  {
+    name: "Protein Engineering",
+    tag: "Design",
+    hub: false,
+    desc: "CataPro-style enzyme kinetic prediction, protein embeddings and family clustering, protease cleavage analysis and NSGA-II optimization.",
+  },
+  {
+    name: "Single-Cell Models",
+    tag: "AI",
+    hub: false,
+    desc: "Perturbation-response synthesis, conditional diffusion autoencoders and sparse single-cell count statistics for in silico cellular experiments.",
+  },
+  {
+    name: "Biological Data",
+    tag: "Interchange",
+    hub: false,
+    desc: "Parsers and object models for BioCyc/MetaCyc, KEGG, GO/OBO, Reactome, Rhea, SBML, BioPAX, BIOM and PSI-MI.",
+  },
+  {
+    name: "R# API Kits",
+    tag: "Scripting",
+    hub: false,
+    desc: "Eighteen importable kits — from seqtoolkit and annotationKit to biosystem, molecular_kit and vcellkit — expose compiled .NET libraries to R# scripts.",
   },
 ];
 const N = NODES.length;
