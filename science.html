@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <meta name="description"
-    content="The virtual cell: a scientific perspective on simulating life in silico — and where GCModeller fits in." />
+    content="The scientific perspective behind GCModeller: from sequence and network analysis to metabolic, regulatory and molecular modelling — and the public modules behind the workbench." />
   <title>The Science — GCModeller</title>
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,9 +44,9 @@
         <div class="kicker">Scientific Perspective</div>
         <h1>Simulating life <strong>before</strong> the bench</h1>
         <p class="lead">
-          A century of reaction kinetics, three decades of whole-cell computation, and a new generation
-          of AI have converged on a single ambition: to run biology <strong>in silico</strong> first — and go to the
-          laboratory only to confirm what the model has already discovered.
+          A century of enzyme kinetics, decades of constraint-based and whole-cell modelling, and a new generation
+          of machine learning have converged on a single ambition: to test biological designs
+          <strong>in silico</strong> first — and take only the most informative candidates to the laboratory.
         </p>
       </div>
 
@@ -95,11 +95,13 @@
           </div>
           <div class="tl-item">
             <span class="tl-year">Now</span>
-            <h3>The AI virtual cell</h3>
+            <h3>Learned regulatory and perturbation models</h3>
             <p>Graph neural networks such as GEARS predict transcriptional responses to genetic perturbations that were
-              never measured. Neural ODEs, deep generative models and foundation models are teaching simulators the
-              physics of regulation directly from data — the virtual cell is becoming a predictive engine, not just a
-              descriptive one.</p>
+              never measured. In GCModeller's public modules this direction appears as Bayesian and dynamic Bayesian
+              networks, XGBoost and graph-attention regulatory models, spiking neural models, neuro-fuzzy dynamics,
+              liquid metabolic networks, conditional diffusion autoencoders and single-cell perturbation-response
+              components. These are research building blocks for a predictive virtual cell — not a claim that the
+              entire cell is already solved.</p>
           </div>
         </div>
       </section>
@@ -164,66 +166,94 @@
         <div class="prose">
           <p>
             GCModeller — <strong>genomics CAD (Computer Assistant Design) Modeller System</strong> — is an
-            open-source systems-biology platform that implements this entire loop as one integrated
-            toolchain. Every algorithm it uses, from sequence alignment to flux analysis to graph neural
-            networks, is implemented from first principles in VB.NET on the .NET runtime and the
-            sciBASIC# scientific computing framework: nothing is a black box, everything is auditable,
-            and the full source is available under GPL-3.0.
+            open-source <strong>.NET / R# workbench</strong> for assembling computational biology workflows across
+            these stages. The primary implementation is written in VB.NET on .NET 10 and exposed to scripts through
+            R# API kits, with optional adapters for external bioinformatics programs and file formats.
+          </p>
+          <p>
+            It is deliberately a workbench rather than a single monolithic simulator. Some methods are managed
+            implementations — sequence alignment, gene calling, enrichment, network and modelling algorithms —
+            while others read standard biological formats or adapt established tools and model weights. Scope and
+            dependencies therefore vary by module, and components differ in maturity.
           </p>
         </div>
         <div class="grid c4" style="margin-top:34px;">
           <div class="card">
             <div class="ic">◍</div>
-            <h3>Genome Annotation</h3>
-            <p>ORF prediction, homology search, MSA, Gibbs sampler, HMM profiling, motif PWM, sequence clustering — raw
-              sequence becomes functional knowledge.</p>
-            <span style="margin-top:14px;"><span class="pill">Prodigal</span><span class="pill">BLAST</span><span
-                class="pill">Diamond</span><span class="pill">CD-HIT</span></span>
+            <h3>Genome Annotation &amp; Comparative Genomics</h3>
+            <p>Managed Prodigal- and MetaEuk-style gene calling, sequence alignment and search, HMMER/Pfam
+              annotation, motif and CRISPR analysis, TSS/UTR mapping, genome signatures, gwANI, SNPs, pangenomes and
+              conserved synteny.</p>
+            <span style="margin-top:14px;"><span class="pill">Bifrost</span><span class="pill">MiniBlast</span><span
+                class="pill">HMMER/Pfam</span><span class="pill">gwANI</span><span class="pill">Synteny</span></span>
           </div>
           <div class="card">
             <div class="ic">◈</div>
-            <h3>Virtual Cell Modeling</h3>
-            <p>Reconstruct metabolism and regulation, then simulate: constraint-based flux analysis, SBML models, ODE
-              kinetics and inferred gene-regulatory networks.</p>
-            <span style="margin-top:14px;"><span class="pill">FBA</span><span class="pill">SBML</span><span
-                class="pill">GRN</span><span class="pill">ODEs</span></span>
+            <h3>Functional &amp; Pan-Omics Analysis</h3>
+            <p>One analysis layer for transcriptomics, proteomics, multi-omics and metagenomics data: differential
+              expression, GSEA/GSVA, WGCNA, PFSNet, FELLA, GO/KEGG enrichment, BIOM/OTU tables and sparse single-cell
+              statistics.</p>
+            <span style="margin-top:14px;"><span class="pill">GSEA</span><span class="pill">GSVA</span><span
+                class="pill">WGCNA</span><span class="pill">GO/KEGG</span><span class="pill">BIOM</span></span>
           </div>
           <div class="card">
             <div class="ic">◉</div>
-            <h3>Virtual Experiments</h3>
-            <p>Perturb the digital organism — knockouts, over-expression, environmental shifts — and predict the
-              response with Bayesian networks and neural models.</p>
-            <span style="margin-top:14px;"><span class="pill">bnlearn</span><span class="pill">GEARS</span><span
-                class="pill">GNN</span><span class="pill">LNN</span></span>
+            <h3>Regulatory &amp; Metabolic Modelling</h3>
+            <p>Reconstruct and simulate cellular systems with flux balance analysis, S-system dynamics, Bayesian
+              networks, XGBoost and graph-based regulatory models, spiking networks, neuro-fuzzy models and
+              perturbation-response synthesis.</p>
+            <span style="margin-top:14px;"><span class="pill">FBA</span><span class="pill">SSystem</span><span
+                class="pill">BNLearn</span><span class="pill">GEARS</span><span class="pill">Squiiff</span></span>
           </div>
           <div class="card">
             <div class="ic">◐</div>
-            <h3>Pan-omics Analysis</h3>
-            <p>One statistical stack for simulated and real data alike: differential analysis, enrichment, and geometry
-              of high-dimensional omics.</p>
-            <span style="margin-top:14px;"><span class="pill">limma</span><span class="pill">GSEA</span><span
-                class="pill">GSVA</span><span class="pill">UMAP</span><span class="pill">KEGG · GO</span></span>
+            <h3>Molecular Modelling &amp; Scripting</h3>
+            <p>Work with PDB/mmCIF and SMILES structures, single-chain AlphaFold3 inference (external weights
+              required), TrRosetta-style folding, docking, retrosynthetic routes and enzyme-kinetic models through
+              18 R# API kits.</p>
+            <span style="margin-top:14px;"><span class="pill">AlphaFold3</span><span class="pill">PDB/SMILES</span><span
+                class="pill">MiniDock</span><span class="pill">RetroPath</span><span class="pill">R#</span></span>
           </div>
         </div>
         <div class="prose" style="margin-top:44px;">
           <p>
-            The <span class="hl">R# language</span> is the interface that binds these stages together. Instead of
-            clicking through disconnected tools, the researcher <em>scripts</em> the entire workflow —
-            annotate a genome, reconstruct its metabolism, run a virtual perturbation, then feed the
-            simulated transcriptome straight into the same enrichment pipeline used for real RNA-seq —
-            in one language, in one environment. R# turns GCModeller from a suite of programs into what
-            its name promises: a <strong>computer-assisted design desk for genomics</strong>.
-          </p>
-          <p>
-            This is not a theoretical architecture. GCModeller was born from a concrete question — how
-            the plant pathogen <span class="hl">Xanthomonas campestris pv. campestris</span> causes disease in its
-            host. Its annotate → simulate → analyze → verify loop has been applied to compute disease
-            pathways, predict key virulence regulators and model bacterial stress resistance, demonstrating
-            that a scriptable virtual cell can drive real experimental discovery.
+            The <span class="hl">R# language</span> is the integration layer that binds these stages together. A
+            script imports only the module namespaces it needs and calls the compiled library functions directly:
           </p>
         </div>
+        <div class="code" style="margin-top:20px;">
+          <div class="code-bar"><span class="tb r"></span><span class="tb y"></span><span class="tb g"></span><span
+              class="code-title">R# — importing modules from an API kit</span></div>
+          <pre><code><span class="k">imports</span> <span class="s">"bioseq.patterns"</span> <span class="k">from</span> <span class="s">"seqtoolkit"</span>;
+<span class="k">imports</span> <span class="s">"bioseq.fasta"</span> <span class="k">from</span> <span class="s">"seqtoolkit"</span>;</code></pre>
+        </div>
+        <div class="prose" style="margin-top:24px;">
+          <p>
+            The same compiled assemblies can also be used from VB.NET, C# or F#, and command-line front ends wrap
+            selected workflows for batch use. R# adds a concise scripting surface across those libraries: annotate a
+            sequence, trace a pathway, fit a regulatory model, or compare a prediction against experimental tables
+            without leaving the .NET runtime.
+          </p>
+          <p>
+            GCModeller grew out of bacterial genomics and systems-biology research, and its data layer still
+            reflects that origin: GenBank and GFF/PTF annotation, BioCyc/MetaCyc PGDB readers, KEGG and GO/OBO
+            ontologies, Reactome, Rhea, SABIO-RK, STRING, RegPrecise/RegulonDB, and standard object models such as
+            SBML, BioPAX, BIOM, GPML and PSI-MI. That shared data foundation is what lets annotation, analysis and
+            modelling components exchange objects instead of one-off text dumps.
+          </p>
+        </div>
+        <div class="note" style="margin-top:34px;">
+          <span class="n-ic">i</span>
+          <span>
+            <strong>Research software note.</strong> GCModeller is under active development and combines native
+            managed implementations, database readers, optional external-tool adapters and model-based workflows
+            that require separately supplied weights or reference data. Validate results on your own data and check
+            each module's documented scope before production use.
+          </span>
+        </div>
         <div class="cite" style="margin-top:40px;">
-          <b>Citation.</b> Xie, G. &amp; Guan, Q. (2016, October 10). <em>SMRUCC/GCModeller alpha Release.</em> Zenodo.
+          <b>Citation.</b> Xie, G. (2021). <em>GCModeller: genomics CAD (Computer Assistant Design) Modeller
+            System</em> (Version 1.0.0). Zenodo.
           <span class="doi">doi: 10.5281/zenodo.159947</span>
         </div>
       </section>
@@ -231,7 +261,7 @@
       <!-- CTA -->
       <section class="sec" style="padding-bottom:0;">
         <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:40px;">
-          <a class="btn" href="install.html">Run GCModeller in Docker <span class="arr">→</span></a>
+          <a class="btn" href="install.html">Install GCModeller <span class="arr">→</span></a>
           <a class="btn ghost" href="docs.html">Browse the Documentation</a>
         </div>
       </section>
@@ -246,8 +276,8 @@
         <div>
           <strong>GCModeller</strong>
           <p>中國 · 桂林 | GuiLin, China</p>
-          <p>genomics CAD (Computer Assistant Design) Modeller System — an open-source systems biology platform
-            implemented from scratch in .NET.</p>
+          <p>genomics CAD (Computer Assistant Design) Modeller System — an open-source .NET / R# workbench for
+            bioinformatics, systems biology, and molecular modelling.</p>
         </div>
       </div>
       <nav class="foot-links">
@@ -267,7 +297,7 @@
       </div>
     </div>
     <div class="wrap foot-legal">
-      <span>© 2026 SMRUCC · GPL-3.0 open source</span>
+      <span>© 2026 SMRUCC · GPL-3.0-or-later open source</span>
       <span class="mono">doi: 10.5281/zenodo.159947</span>
     </div>
   </footer>

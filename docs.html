@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <meta name="description"
-    content="GCModeller documentation: browse the R# vignettes for the complete function reference of every module." />
+    content="GCModeller documentation: start with the R# vignettes for exported API functions, then use the guide to choose the right API kit and locate a function." />
   <title>Documentation — GCModeller</title>
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,9 +44,9 @@
         <div class="kicker">Help Center</div>
         <h1>Documentation &amp; Vignettes</h1>
         <p class="lead">
-          Everything you need to script GCModeller lives in the <strong>R# vignettes</strong>: the
-          function reference for every software module, with parameters, defaults and runnable
-          examples. <strong>Start from the vignettes index</strong> — it is the front door to the whole API.
+          The function-level reference for GCModeller lives in the <strong>R# vignettes</strong>: exported
+          functions, parameters, defaults and usage examples for documented modules. Use the guide below to choose
+          the right API kit and locate the function you need.
         </p>
       </div>
 
@@ -56,18 +56,20 @@
           <div class="kicker" style="margin-bottom:10px;">Primary Entry</div>
           <h2>R# Vignettes Index</h2>
           <p>
-            The official reference documentation for GCModeller scripting. Each module of the
-            framework — genome annotation, virtual-cell modeling, virtual perturbation experiments,
-            pan-omics analysis — ships its own set of vignette pages documenting every exported
-            R# function.
+            The official API reference for GCModeller scripting. The index lists base package symbols and
+            library pages such as <span class="mono-inline">annotationKit</span>,
+            <span class="mono-inline">seqtoolkit</span>, <span class="mono-inline">gseakit</span>,
+            <span class="mono-inline">biosystem</span>, <span class="mono-inline">molecular_kit</span> and
+            <span class="mono-inline">vcellkit</span>. Some kits or functions may be added to the source before
+            their pages are regenerated.
           </p>
           <span class="go mono">gcmodeller.org/vignettes/index.html ↗</span>
         </div>
         <div class="hc-art mono" aria-hidden="true">
-          <span>imports "annotation"</span>
-          <span>imports "omics"</span>
-          <span>imports "modeling"</span>
-          <span>imports "network"</span>
+          <span>seqtoolkit</span>
+          <span>annotationKit · gseakit</span>
+          <span>biosystem · molecular_kit</span>
+          <span>vcellkit · visualkit</span>
         </div>
       </a>
 
@@ -81,44 +83,103 @@
           <div class="card">
             <div class="ic num">1</div>
             <h3>Open the index</h3>
-            <p>Go to <span class="mono-inline">gcmodeller.org/vignettes/index.html</span>. The landing page lists every
-              documented module of the framework.</p>
+            <p>Go to <span class="mono-inline">gcmodeller.org/vignettes/index.html</span>. The landing page lists
+              base package functions and the documented API kit libraries.</p>
           </div>
           <div class="card">
             <div class="ic num">2</div>
-            <h3>Pick your module</h3>
-            <p>Navigate to the module that matches your task — annotation, FBA, network inference, omics statistics, and
-              so on.</p>
+            <h3>Pick your kit</h3>
+            <p>Choose the kit that matches your task: <span class="mono-inline">seqtoolkit</span> for sequences,
+              <span class="mono-inline">annotationKit</span> for biological data, <span class="mono-inline">gseakit</span>
+              for enrichment, <span class="mono-inline">biosystem</span> for modelling, and
+              <span class="mono-inline">molecular_kit</span> for structures.</p>
           </div>
           <div class="card">
             <div class="ic num">3</div>
             <h3>Read the function page</h3>
-            <p>Every exported R# function is documented with its parameters, types, default values and a runnable usage
-              example you can adapt.</p>
+            <p>Each exported R# function is documented with its parameters, types, default values and an example you
+              can adapt. If a page is not generated yet, check the corresponding public source module.</p>
           </div>
+        </div>
+      </section>
+
+      <!-- API kits -->
+      <section class="sec">
+        <div class="sec-head">
+          <span class="sec-num">02</span>
+          <h2>API kits at a glance</h2>
+        </div>
+        <div class="prose">
+          <p>
+            The R# interface is organized into 18 API kits under
+            <span class="mono-inline">src/workbench/R#</span>. Scripts import selected module namespaces from a
+            kit, for example <span class="mono-inline">imports "bioseq.patterns" from "seqtoolkit";</span>. Use
+            this map to decide where to look first.
+          </p>
+        </div>
+        <div class="grid c4" style="margin-top:34px;">
+          <div class="card">
+            <div class="ic">◍</div>
+            <h3>Sequences &amp; Annotation</h3>
+            <p><span class="mono-inline">seqtoolkit</span>, <span class="mono-inline">annotationKit</span>,
+              <span class="mono-inline">gokit</span>, <span class="mono-inline">comparative_toolkit</span>,
+              <span class="mono-inline">rnaseq</span> — FASTA/patterns, alignment and search, GO/OBO, BioCyc and
+              database annotations, genome signatures, pangenomes and RNA-seq helpers.</p>
+          </div>
+          <div class="card">
+            <div class="ic">◈</div>
+            <h3>Omics &amp; Phenotypes</h3>
+            <p><span class="mono-inline">gseakit</span>, <span class="mono-inline">kegg_kit</span>,
+              <span class="mono-inline">phenotype_kit</span>, <span class="mono-inline">metagenomics_kit</span>,
+              <span class="mono-inline">proteomics_toolkit</span> — GSEA/GSVA, KEGG, WGCNA/PFSNet, multi-omics,
+              BIOM and microbiome tables, and proteomics summaries.</p>
+          </div>
+          <div class="card">
+            <div class="ic">◉</div>
+            <h3>Systems &amp; Networks</h3>
+            <p><span class="mono-inline">biosystem</span>, <span class="mono-inline">TRNtoolkit</span>,
+              <span class="mono-inline">vcellkit</span>, <span class="mono-inline">kb</span> — FBA and S-system
+              helpers, SBML/SABIO-RK, regulatory-network inference, model APIs and PubMed/MeSH tools.</p>
+          </div>
+          <div class="card">
+            <div class="ic">◐</div>
+            <h3>Molecules &amp; Visuals</h3>
+            <p><span class="mono-inline">molecular_kit</span>, <span class="mono-inline">visualkit</span>,
+              <span class="mono-inline">circoskit</span>, <span class="mono-inline">cytoscape_toolkit</span> —
+              PDB/structure tools, AlphaFold3/docking interfaces, chromosome and synteny maps, Circos and Cytoscape
+              models.</p>
+          </div>
+        </div>
+        <div class="prose" style="margin-top:24px;">
+          <p>
+            The vignette index is generated from the API surface and may not yet include every kit or every
+            recently added export. For build instructions, package layout and development workflow, see the
+            <a href="install.html">Install guide</a> and the <a href="development.html">Development guide</a>.
+          </p>
         </div>
       </section>
 
       <!-- search tip -->
       <section class="sec">
         <div class="sec-head">
-          <span class="sec-num">02</span>
+          <span class="sec-num">03</span>
           <h2>Searching tips</h2>
         </div>
         <div class="code">
           <div class="code-bar"><span class="tb r"></span><span class="tb y"></span><span class="tb g"></span><span
               class="code-title">search pattern</span></div>
-          <pre><code><span class="c"># find any vignette page mentioning a function name,</span>
+          <pre><code><span class="c"># find any vignette page mentioning a function or module name,</span>
 <span class="c"># directly from your favourite search engine:</span>
 
-site:gcmodeller.org/vignettes <span class="s">"limma"</span>
-site:gcmodeller.org/vignettes <span class="s">"gsea"</span>
-site:gcmodeller.org/vignettes <span class="s">"flux balance"</span></code></pre>
+site:gcmodeller.org/vignettes <span class="s">"plot.seqLogo"</span>
+site:gcmodeller.org/vignettes <span class="s">"GSVA"</span>
+site:gcmodeller.org/vignettes <span class="s">"FBA_solver"</span></code></pre>
         </div>
         <div class="prose">
           <p>
-            Vignette pages are plain, indexable HTML — a targeted search for the function name you
-            remember from a paper or a forum thread will usually land you on the exact reference page.
+            Vignette pages are plain, indexable HTML — a targeted search for an exported function name will usually
+            land you on the reference page. When you only know the task rather than the function name, start from
+            the API kit groups above and browse that library's page in the index.
           </p>
         </div>
       </section>
@@ -126,22 +187,29 @@ site:gcmodeller.org/vignettes <span class="s">"flux balance"</span></code></pre>
       <!-- related resources -->
       <section class="sec">
         <div class="sec-head">
-          <span class="sec-num">03</span>
+          <span class="sec-num">04</span>
           <h2>Related resources</h2>
         </div>
-        <div class="grid c3" style="margin-top:34px;">
+        <div class="grid c4" style="margin-top:34px;">
           <a class="card link" href="https://github.com/SMRUCC/GCModeller" target="_blank" rel="noopener">
             <div class="ic">⌥</div>
             <h3>Source &amp; Issues</h3>
             <p>Browse the implementation of any algorithm, file a bug report or request a feature on GitHub.</p>
             <span class="go mono">github.com/SMRUCC/GCModeller ↗</span>
           </a>
-          <a class="card link" href="https://hub.docker.com/r/xieguigang/gcmodeller-env/tags" target="_blank"
+          <a class="card link" href="https://nuget.scibasic.net/tags.html?tag=gcmodeller" target="_blank"
             rel="noopener">
+            <div class="ic">◈</div>
+            <h3>NuGet Packages</h3>
+            <p>Compiled <span class="mono-inline">SMRUCC.genomics.*</span> DLL libraries published on the sciBASIC
+              NuGet server.</p>
+            <span class="go mono">nuget.scibasic.net · gcmodeller ↗</span>
+          </a>
+          <a class="card link" href="install.html">
             <div class="ic">◇</div>
-            <h3>Container Image</h3>
-            <p>Tagged releases of the Ubuntu environment image in which GCModeller and its R# runtime run.</p>
-            <span class="go mono">hub.docker.com · gcmodeller-env ↗</span>
+            <h3>Install &amp; Build</h3>
+            <p>Build the .NET 10 solution, prepare the R# host, and run your first script from the repository.</p>
+            <span class="go mono">install.html →</span>
           </a>
           <a class="card link" href="https://bio.tools/gcmodeller" target="_blank" rel="noopener">
             <div class="ic">◑</div>
@@ -154,6 +222,7 @@ site:gcmodeller.org/vignettes <span class="s">"flux balance"</span></code></pre>
         <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:46px;">
           <a class="btn" href="https://gcmodeller.org/vignettes/index.html" target="_blank" rel="noopener">Open the
             Vignettes <span class="arr">↗</span></a>
+          <a class="btn ghost" href="development.html">Development Guide</a>
           <a class="btn ghost" href="index.html">Back to Overview</a>
         </div>
       </section>
@@ -168,8 +237,8 @@ site:gcmodeller.org/vignettes <span class="s">"flux balance"</span></code></pre>
         <div>
           <strong>GCModeller</strong>
           <p>中國 · 桂林 | GuiLin, China</p>
-          <p>genomics CAD (Computer Assistant Design) Modeller System — an open-source systems biology platform
-            implemented from scratch in .NET.</p>
+          <p>genomics CAD (Computer Assistant Design) Modeller System — an open-source .NET / R# workbench for
+            bioinformatics, systems biology, and molecular modelling.</p>
         </div>
       </div>
       <nav class="foot-links">
@@ -189,7 +258,7 @@ site:gcmodeller.org/vignettes <span class="s">"flux balance"</span></code></pre>
       </div>
     </div>
     <div class="wrap foot-legal">
-      <span>© 2026 SMRUCC · GPL-3.0 open source</span>
+      <span>© 2026 SMRUCC · GPL-3.0-or-later open source</span>
       <span class="mono">doi: 10.5281/zenodo.159947</span>
     </div>
   </footer>

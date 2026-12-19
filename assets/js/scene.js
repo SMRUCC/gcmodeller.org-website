@@ -566,7 +566,7 @@ const DEFAULT = {
   kicker: "OPEN SOURCE SYSTEMS BIOLOGY",
   title: "GCModeller",
   sub: "genomics CAD (Computer Assistant Design) Modeller System",
-  desc: "From genome annotation to virtual-cell simulation and pan-omics analysis — design, run and iterate complete computational biology workflows, scripted freely in <strong>R#</strong>.",
+  desc: "From sequence analysis and functional enrichment to regulatory-network, metabolic and molecular modelling — build, script and iterate reproducible computational biology workflows in <strong>R#</strong> on <strong>.NET</strong>.",
   hint: "Click a node in the knowledge network to explore the concepts behind GCModeller",
 };
 

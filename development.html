@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <meta name="description"
-    content="Develop bioinformatics applications in .NET: add the sciBASIC NuGet feed to Visual Studio, install the SMRUCC.genomics.* GCModeller packages and write VB.NET, C# or F# code against the framework." />
+    content="Develop with GCModeller: build the .NET 10 source solution, consume SMRUCC.genomics.* NuGet packages from the sciBASIC feed, and extend R# API kits in VB.NET, C#, F# or R#." />
   <title>Development — GCModeller</title>
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,52 +41,54 @@
     <div class="wrap">
 
       <div class="page-hero">
-        <div class="kicker">.NET Development</div>
+        <div class="kicker">.NET / R# Development</div>
         <h1>Develop with GCModeller</h1>
         <p class="lead">
-          GCModeller is not only an R# scripting environment — every module is also published as a
-          <strong>.NET package</strong>. Add the <strong>sciBASIC NuGet feed</strong> to Visual Studio, reference
-          <span class="mono-inline">SMRUCC.genomics.*</span> from your project, and build bioinformatics
-          applications directly on top of the framework in <strong>VB.NET, C# or F#</strong>.
+          GCModeller is a source-first <strong>.NET 10</strong> codebase built on the <strong>sciBASIC.NET
+            framework</strong>. Biological algorithms and data models live under
+          <span class="mono-inline">src/GCModeller</span>, R# API kits under
+          <span class="mono-inline">src/workbench/R#</span>, and the language runtime in the
+          <span class="mono-inline">src/R-sharp</span> submodule. Build the solution, reference the compiled
+          <strong>NuGet packages</strong>, or extend and script the same libraries from
+          <strong>VB.NET, C#, F# or R#</strong>.
         </p>
         <div class="note" style="margin-top:34px;">
           <span class="n-ic">i</span>
           <span>
-            The GCModeller packages are distributed on the NuGet feed of the
-            <strong>sciBASIC.NET foundation</strong>, the package platform behind GCModeller's own dependencies.
-            Downloads are anonymous — no account or API key is required.
-            Looking for the R# scripting workflow instead? That route is documented on the
-            <a href="install.html">Install</a> page.
+            Looking to run existing workflows rather than modify the source? Start with the
+            <a href="install.html">Install guide</a> for prerequisites and R# invocation. Exported R# functions
+            are documented in the <a href="https://gcmodeller.org/vignettes/index.html" target="_blank"
+              rel="noopener">vignettes</a>.
           </span>
         </div>
       </div>
 
       <!-- resource cards -->
       <div class="grid c4">
-        <a class="card link" href="https://nuget.scibasic.net/tags.html?tag=gcmodeller" target="_blank"
-          rel="noopener">
-          <div class="ic">◈</div>
-          <h3>sciBASIC NuGet Feed</h3>
-          <p>Browse the 93 packages tagged <span class="mono-inline">gcmodeller</span>, with versions, descriptions
-            and download links.</p>
-          <span class="go mono">nuget.scibasic.net · tag=gcmodeller ↗</span>
-        </a>
         <a class="card link" href="https://github.com/SMRUCC/GCModeller" target="_blank" rel="noopener">
           <div class="ic">⌥</div>
           <h3>GitHub Repository</h3>
-          <p>Full source of every module, including the reference command line projects you can copy from.</p>
+          <p>Full VB.NET source, project files, tests, demo scripts, and the issue tracker.</p>
           <span class="go mono">github.com/SMRUCC/GCModeller ↗</span>
+        </a>
+        <a class="card link" href="https://nuget.scibasic.net/tags.html?tag=gcmodeller" target="_blank"
+          rel="noopener">
+          <div class="ic">◈</div>
+          <h3>NuGet Packages</h3>
+          <p>Precompiled <span class="mono-inline">SMRUCC.genomics.*</span> DLL libraries published on the sciBASIC
+            NuGet server.</p>
+          <span class="go mono">nuget.scibasic.net · gcmodeller ↗</span>
         </a>
         <a class="card link" href="https://gcmodeller.org/vignettes/index.html" target="_blank" rel="noopener">
           <div class="ic">▣</div>
-          <h3>.NET API Reference</h3>
-          <p>The CLR type documentation for every namespace, generated from the assemblies you install.</p>
+          <h3>R# API Reference</h3>
+          <p>Exported functions and module pages for the documented R# API kits.</p>
           <span class="go mono">gcmodeller.org/vignettes ↗</span>
         </a>
         <a class="card link" href="install.html">
           <div class="ic">◇</div>
-          <h3>Docker &amp; R# Route</h3>
-          <p>Prefer scripting inside the container environment? Start from the Install page instead.</p>
+          <h3>Install &amp; Build</h3>
+          <p>Prerequisites, solution build commands, and a runnable R# example in one place.</p>
           <span class="go mono">install.html →</span>
         </a>
       </div>
@@ -95,22 +97,47 @@
       <section class="sec" style="margin-top:76px;">
         <div class="sec-head">
           <span class="sec-num">01</span>
-          <h2>Register the sciBASIC package source</h2>
+          <h2>Map the codebase</h2>
         </div>
-        <div class="code">
-          <div class="code-bar"><span class="tb r"></span><span class="tb y"></span><span class="tb g"></span><span
-              class="code-title">Visual Studio — Options</span></div>
-          <pre><code><span class="k">Tools</span> <span class="o">▸</span> <span class="k">Options</span> <span class="o">▸</span> <span class="k">NuGet Package Manager</span> <span class="o">▸</span> <span class="k">Package Sources</span>
-
-<span class="c"># click (+), fill in the two fields below, then Update → OK</span>
-Name:    <span class="t">sciBASIC</span>
-Source:  <span class="s">https://nuget.scibasic.net/v3/index.json</span></code></pre>
+        <div class="grid c4" style="margin-top:34px;">
+          <div class="card">
+            <div class="ic">◈</div>
+            <h3>Core libraries</h3>
+            <p><span class="mono-inline">src/GCModeller/</span> contains the biological data models and algorithms:
+              <span class="mono-inline">core</span>, <span class="mono-inline">data</span>,
+              <span class="mono-inline">analysis</span>, <span class="mono-inline">annotations</span>,
+              <span class="mono-inline">models</span>, <span class="mono-inline">sub-system</span>,
+              <span class="mono-inline">visualize</span> and <span class="mono-inline">foundation</span>.</p>
+          </div>
+          <div class="card">
+            <div class="ic">▣</div>
+            <h3>R# API kits</h3>
+            <p><span class="mono-inline">src/workbench/R#/</span> contains 18 kits such as
+              <span class="mono-inline">seqtoolkit</span>, <span class="mono-inline">gseakit</span>,
+              <span class="mono-inline">biosystem</span> and <span class="mono-inline">molecular_kit</span>. Each kit
+              registers importable R# modules over the compiled libraries.</p>
+          </div>
+          <div class="card">
+            <div class="ic">⌥</div>
+            <h3>R# host &amp; runtime</h3>
+            <p><span class="mono-inline">src/R-sharp/</span> provides the language host and runtime
+              (<span class="mono-inline">R#.exe</span>, <span class="mono-inline">Rscript.exe</span>);
+              <span class="mono-inline">src/runtime/</span> contains shared runtime submodules and base components.</p>
+          </div>
+          <div class="card">
+            <div class="ic">◇</div>
+            <h3>Interop adapters</h3>
+            <p><span class="mono-inline">src/interops/</span> holds optional integration layers for BLAST+, DIAMOND,
+              MEME Suite, RNA-seq data and assembly helpers, Circos, Cytoscape and PHYLIP. External executables are
+              installed separately.</p>
+          </div>
         </div>
-        <div class="prose">
+        <div class="prose" style="margin-top:24px;">
           <p>
-            The feed is a standard <strong>NuGet v3</strong> service, so the official Visual Studio client talks to it
-            without any extra tooling. Package downloads are anonymous; publishing to the feed is a separate,
-            authenticated operation and is not needed to consume GCModeller.
+            The primary solution is <span class="mono-inline">src/GCModeller.slnx</span>. Most projects target
+            <span class="mono-inline">net10.0</span>; a few use <span class="mono-inline">net10.0-windows</span>.
+            Older projects under <span class="mono-inline">CLI_tools/</span> remain on legacy .NET Framework project
+            formats and are built separately.
           </p>
         </div>
       </section>
@@ -119,55 +146,65 @@ Source:  <span class="s">https://nuget.scibasic.net/v3/index.json</span></code><
       <section class="sec">
         <div class="sec-head">
           <span class="sec-num">02</span>
-          <h2>Browse and install the packages</h2>
+          <h2>Build from source</h2>
         </div>
         <div class="code">
           <div class="code-bar"><span class="tb r"></span><span class="tb y"></span><span class="tb g"></span><span
-              class="code-title">Manage NuGet Packages — Browse</span></div>
-          <pre><code><span class="c"># right-click the project → "Manage NuGet Packages…"</span>
-<span class="c"># switch the package source dropdown to sciBASIC, then search:</span>
+              class="code-title">terminal — clone and build</span></div>
+          <pre><code><span class="c"># clone the source together with its git submodules</span>
+<span class="p">$</span> git clone --recurse-submodules https://github.com/SMRUCC/GCModeller.git
+<span class="p">$</span> cd GCModeller
 
-Package source: <span class="t">sciBASIC</span>
-Search:         <span class="k">SMRUCC.genomics</span>
+<span class="c"># build the primary .NET 10 solution</span>
+<span class="p">$</span> dotnet build src/GCModeller.slnx -c Rsharp_app_release -p:Platform=x64
 
-<span class="c"># 93 packages currently carry the gcmodeller tag, for example:</span>
-<span class="t">SMRUCC.genomics.core</span>                <span class="c"># 10.5.3.8911 · foundation library</span>
-<span class="t">SMRUCC.genomics.annotation</span>          <span class="c"># GFF / PTF annotation models</span>
-<span class="t">SMRUCC.genomics.annotation.prodigal</span> <span class="c"># gene prediction</span>
-<span class="t">SMRUCC.genomics.analysis.hts.gsea</span>   <span class="c"># gene set enrichment</span>
-<span class="t">SMRUCC.genomics.analysis.metagenome</span> <span class="c"># 16S / OTU community analysis</span></code></pre>
+<span class="c"># refresh the R# host and runtime base assemblies after changing src/R-sharp or shared runtime code</span>
+<span class="p">$</span> dotnet build src/R-sharp/R_system.NET5.slnx -c Rsharp_app_release -p:Platform=x64</code></pre>
         </div>
         <div class="prose">
           <p>
-            The complete, always up-to-date listing lives on the
-            <a href="https://nuget.scibasic.net/tags.html?tag=gcmodeller" target="_blank" rel="noopener">gcmodeller
-              tag page</a> of the sciBASIC feed — check it first when you are unsure which module provides the
-            algorithm you need. Dependencies are resolved automatically, so installing a high-level module such as
-            <span class="mono-inline">SMRUCC.genomics.analysis.hts.gsea</span> also pulls in
-            <span class="mono-inline">SMRUCC.genomics.core</span> and the shared data models.
+            The full solution expects the companion <span class="mono-inline">Microsoft.VisualBasic.Drawing</span>
+            checkout to sit beside the GCModeller repository. Built R# host applications are placed under
+            <span class="mono-inline">src/R-sharp/App/net10.0</span>. For the complete prerequisite checklist and a
+            first workflow, follow the <a href="install.html">Install guide</a>.
+          </p>
+          <p>
+            The repository is not a single static package: public projects range from small data-model libraries
+            to larger analysis and modelling components, and some workflows depend on external tools or model
+            weights. When changing a library, rebuild its dependent R# API kit and run the scripts under
+            <span class="mono-inline">test/</span> that exercise the exported API.
           </p>
         </div>
       </section>
 
       <!-- 03 -->
-      <section class="sec">
+      <section class="sec" id="nuget-packages">
         <div class="sec-head">
           <span class="sec-num">03</span>
-          <h2>Command line &amp; NuGet.config</h2>
+          <h2>Use NuGet packages</h2>
+        </div>
+        <div class="prose">
+          <p>
+            GCModeller is developed on the <strong>sciBASIC.NET framework</strong>, and its compiled
+            <span class="mono-inline">SMRUCC.genomics.*</span> binary DLL libraries are published as NuGet packages
+            on the <a href="https://nuget.scibasic.net/tags.html?tag=gcmodeller" target="_blank"
+              rel="noopener">sciBASIC NuGet server</a>. Use the tag page to browse current package names, versions,
+            descriptions and download links. Package downloads are anonymous — no account or API key is required.
+          </p>
         </div>
         <div class="code">
           <div class="code-bar"><span class="tb r"></span><span class="tb y"></span><span class="tb g"></span><span
-              class="code-title">terminal — dotnet CLI / Package Manager Console</span></div>
-          <pre><code><span class="c"># register the feed once, then add packages as usual</span>
-<span class="p">$</span> dotnet nuget add source https://nuget.scibasic.net/v3/index.json -n sciBASIC
-<span class="p">$</span> dotnet add package SMRUCC.genomics.core --source sciBASIC
+              class="code-title">terminal — register the feed and install a package</span></div>
+          <pre><code><span class="c"># NuGet v3 package source for the sciBASIC.NET feed</span>
+<span class="p">$</span> dotnet nuget add source <span class="s">https://nuget.scibasic.net/v3/index.json</span> -n sciBASIC
+<span class="p">$</span> dotnet add package <span class="t">SMRUCC.genomics.Core</span> --source sciBASIC
 
 <span class="c"># or, from the Package Manager Console inside Visual Studio:</span>
-<span class="p">PM&gt;</span> Install-Package SMRUCC.genomics.core -Source sciBASIC</code></pre>
+<span class="p">PM&gt;</span> Install-Package <span class="t">SMRUCC.genomics.Core</span> -Source sciBASIC</code></pre>
         </div>
         <div class="code">
           <div class="code-bar"><span class="tb r"></span><span class="tb y"></span><span class="tb g"></span><span
-              class="code-title">NuGet.config — commit the source with your solution</span></div>
+              class="code-title">NuGet.config — commit the package source with your solution</span></div>
           <pre><code><span class="o">&lt;?</span>xml version<span class="o">=</span><span class="s">"1.0"</span> encoding<span class="o">=</span><span class="s">"utf-8"</span><span class="o">?&gt;</span>
 <span class="o">&lt;</span>configuration<span class="o">&gt;</span>
   <span class="o">&lt;</span>packageSources<span class="o">&gt;</span>
@@ -177,8 +214,12 @@ Search:         <span class="k">SMRUCC.genomics</span>
         </div>
         <div class="prose">
           <p>
-            A checked-in <span class="mono-inline">NuGet.config</span> is the most reliable option for teams and CI
-            pipelines: every restore resolves GCModeller from the sciBASIC feed without any per-machine setup.
+            Check the
+            <a href="https://nuget.scibasic.net/tags.html?tag=gcmodeller" target="_blank" rel="noopener">gcmodeller
+              tag page</a> first when choosing packages: it lists the currently published libraries and versions,
+            and NuGet resolves their dependencies automatically. The source tree remains the place to work on
+            unreleased changes, R# API kits and tests; the sciBASIC NuGet feed is the binary distribution channel for
+            compiled libraries.
           </p>
         </div>
       </section>
@@ -187,6 +228,71 @@ Search:         <span class="k">SMRUCC.genomics</span>
       <section class="sec">
         <div class="sec-head">
           <span class="sec-num">04</span>
+          <h2>Extend an R# API kit</h2>
+        </div>
+        <div class="prose">
+          <p>
+            Each R# kit is a thin module layer over compiled .NET assemblies. Its
+            <span class="mono-inline">zzz.vb</span> entry point is marked with
+            <span class="mono-inline">&lt;Assembly: RPackageModule&gt;</span> and registers each module's
+            <span class="mono-inline">Main()</span> function. Individual callable functions are tagged with
+            <span class="mono-inline">&lt;ExportAPI("name")&gt;</span>. The excerpts below are taken from the public
+            <span class="mono-inline">seqtoolkit</span>.
+          </p>
+        </div>
+        <div class="code">
+          <div class="code-bar"><span class="tb r"></span><span class="tb y"></span><span class="tb g"></span><span
+              class="code-title">zzz.vb — package module registration</span></div>
+          <pre><code><span class="c">' src/workbench/R#/seqtoolkit/zzz.vb</span>
+<span class="k">Imports</span> <span class="t">SMRUCC.Rsharp.Runtime.Interop</span>
+
+&lt;<span class="t">Assembly</span>: <span class="t">RPackageModule</span>&gt;
+
+<span class="k">Public Class</span> <span class="t">zzz</span>
+
+    <span class="k">Public Shared Sub</span> <span class="f">onLoad</span>()
+        <span class="k">Call</span> patterns.<span class="f">Main</span>()
+        <span class="k">Call</span> uniprotTools.<span class="f">Main</span>()
+        <span class="k">Call</span> terms.<span class="f">Main</span>()
+        <span class="k">Call</span> workflows.<span class="f">Main</span>()
+        <span class="k">Call</span> context.<span class="f">Main</span>()
+        <span class="k">Call</span> primers.<span class="f">Main</span>()
+        <span class="k">Call</span> bifrost.<span class="f">Main</span>()
+        <span class="k">Call</span> genomics.<span class="f">Main</span>()
+    <span class="k">End Sub</span>
+
+<span class="k">End Class</span></code></pre>
+        </div>
+        <div class="code">
+          <div class="code-bar"><span class="tb r"></span><span class="tb y"></span><span class="tb g"></span><span
+              class="code-title">patterns.vb — exported R# function signature</span></div>
+          <pre><code><span class="c">' src/workbench/R#/seqtoolkit/patterns.vb</span>
+&lt;<span class="t">ExportAPI</span>(<span class="s">"plot.seqLogo"</span>)&gt;
+&lt;<span class="t">RApiReturn</span>(<span class="k">GetType</span>(<span class="t">GraphicsData</span>))&gt;
+<span class="k">Public Function</span> <span class="f">DrawLogo</span>(&lt;<span class="t">RRawVectorArgument</span>&gt; MSA <span class="k">As</span> <span class="t">Object</span>,
+                         <span class="k">Optional</span> title$ = <span class="s">""</span>,
+                         <span class="k">Optional</span> env <span class="k">As</span> <span class="t">Environment</span> = <span class="k">Nothing</span>) <span class="k">As</span> <span class="t">Object</span></code></pre>
+        </div>
+        <div class="prose">
+          <p>
+            After building, test scripts from <span class="mono-inline">src/R-sharp/App/net10.0</span> with
+            <span class="mono-inline">--attach</span> pointing at the package root, not the
+            <span class="mono-inline">assembly</span> directory. If a new export is not visible, check that the kit
+            and its dependent library were rebuilt and that the host is using the newly built assemblies.
+          </p>
+        </div>
+        <div class="code">
+          <div class="code-bar"><span class="tb r"></span><span class="tb y"></span><span class="tb g"></span><span
+              class="code-title">terminal — test the public API from R#</span></div>
+          <pre><code><span class="p">$</span> cd src/R-sharp/App/net10.0
+<span class="p">$</span> ./R#.exe ../../../../test/demo/sequenceLogo.R --attach ../../../.. --debug=none --seq ../../../../test/demo/LexA.fasta --save LexA.png --title "LexA"</code></pre>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section class="sec">
+        <div class="sec-head">
+          <span class="sec-num">05</span>
           <h2>Your first GCModeller program</h2>
         </div>
         <div class="prose">
@@ -196,7 +302,7 @@ Search:         <span class="k">SMRUCC.genomics</span>
             It exposes two CLI verbs — <span class="mono-inline">prodigal</span> for ab-initio prokaryotic gene
             calling and <span class="mono-inline">metaeuk</span> for homology-based eukaryotic prediction — and shows
             the typical shape of a GCModeller program: import a namespace, read a FASTA file, run a worker, export the
-            result. The same program is shown in all three .NET languages.
+            result. For illustration, the same logic is shown in VB.NET, C#, and F#.
           </p>
         </div>
 
@@ -353,58 +459,61 @@ Search:         <span class="k">SMRUCC.genomics</span>
 
         <div class="prose">
           <p>
-            Every type and function used above — <span class="mono-inline">FastaFile</span>,
+            The public types and functions used above — <span class="mono-inline">FastaFile</span>,
             <span class="mono-inline">ProdigalWorker</span>, <span class="mono-inline">MetaEukWorker</span>,
-            <span class="mono-inline">GenePrediction</span> — is documented with its full signature in the
-            <a href="https://gcmodeller.org/vignettes/index.html" target="_blank" rel="noopener">CLR API
-              reference</a>. GCModeller itself is written in VB.NET, so the VB.NET flavour is always the reference
-            implementation; C# and F# consume the very same assemblies.
+            <span class="mono-inline">GenePrediction</span> — come from the GCModeller .NET assemblies. Reference
+            pages for documented APIs are published in the
+            <a href="https://gcmodeller.org/vignettes/index.html" target="_blank" rel="noopener">R# vignettes</a>.
+            GCModeller itself is written in VB.NET, so the VB.NET flavour is the reference implementation; C# and
+            F# consume the very same assemblies.
           </p>
         </div>
       </section>
 
-      <!-- 05 -->
+      <!-- 06 -->
       <section class="sec">
         <div class="sec-head">
-          <span class="sec-num">05</span>
-          <h2>Which package do I need?</h2>
+          <span class="sec-num">06</span>
+          <h2>Packages, tests, and contributing</h2>
         </div>
-        <div class="grid c4" style="margin-top:34px;">
+        <div class="grid c3" style="margin-top:34px;">
           <div class="card">
             <div class="ic">◆</div>
-            <h3>Core</h3>
-            <p><span class="mono-inline">SMRUCC.genomics.core</span> — the foundation library: biological file I/O
-              streams and the shared data models every other module builds on. Install it first.</p>
+            <h3>NuGet distribution</h3>
+            <p>Compiled <span class="mono-inline">SMRUCC.genomics.*</span> libraries are published on the
+              <a href="https://nuget.scibasic.net/tags.html?tag=gcmodeller" target="_blank" rel="noopener">sciBASIC
+                NuGet feed</a>. Packaging scripts live under <span class="mono-inline">.pkg/</span> and local package
+              output is written under <span class="mono-inline">.nuget/</span>.</p>
           </div>
           <div class="card">
             <div class="ic">◇</div>
-            <h3>Annotation</h3>
-            <p><span class="mono-inline">SMRUCC.genomics.annotation</span>,
-              <span class="mono-inline">.annotation.prodigal</span>, <span class="mono-inline">.annotation.metaeuk</span>
-              — gene prediction and genome annotation file models (GFF, PTF, GO / KO / Pfam mapping).</p>
+            <h3>Tests &amp; demos</h3>
+            <p>R# integration scripts and example data live under <span class="mono-inline">test/</span>, including
+              <span class="mono-inline">test/demo/</span>. Individual .NET projects also keep console test harnesses
+              alongside their source.</p>
           </div>
           <div class="card">
             <div class="ic">◈</div>
-            <h3>Analysis</h3>
-            <p><span class="mono-inline">SMRUCC.genomics.analysis.*</span> — enrichment (<span
-                class="mono-inline">.go</span>, <span class="mono-inline">.kegg</span>,
-              <span class="mono-inline">.analysis.hts.gsea</span>), expression (<span
-                class="mono-inline">.hts.rnaexpression</span>), network inference (<span
-                class="mono-inline">.hts.wgcna</span>), FBA and metagenomics.</p>
+            <h3>Contribute</h3>
+            <p>Open issues and pull requests on GitHub. Keep changes scoped, document new exported APIs, and validate
+              R# changes with scripts that exercise both the library and the kit.</p>
           </div>
-          <div class="card">
-            <div class="ic">◑</div>
-            <h3>Data &amp; repositories</h3>
-            <p><span class="mono-inline">SMRUCC.genomics.data.*</span> — readers for BioCyc / MetaCyc, KEGG,
-              Reactome, UniProt, RCSB PDB and the regulon databases.</p>
-          </div>
+        </div>
+        <div class="prose" style="margin-top:24px;">
+          <p>
+            The <a href="https://nuget.scibasic.net/tags.html?tag=gcmodeller" target="_blank" rel="noopener">gcmodeller
+              tag page</a> lists the currently published packages and versions. Source builds may contain changes that
+            are newer than the packaged binaries. GCModeller is research software; bug reports that include the module
+            path, build configuration and a minimal reproducing script are especially useful.
+          </p>
         </div>
         <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:46px;">
           <a class="btn" href="https://nuget.scibasic.net/tags.html?tag=gcmodeller" target="_blank"
-            rel="noopener">Browse the NuGet Packages <span class="arr">↗</span></a>
-          <a class="btn ghost" href="https://gcmodeller.org/vignettes/index.html" target="_blank"
-            rel="noopener">.NET API Reference <span class="arr">↗</span></a>
-          <a class="btn ghost" href="install.html">Back to Install</a>
+            rel="noopener">Browse NuGet Packages <span class="arr">↗</span></a>
+          <a class="btn ghost" href="https://github.com/SMRUCC/GCModeller" target="_blank" rel="noopener">Open GitHub
+            <span class="arr">↗</span></a>
+          <a class="btn ghost" href="install.html">Install &amp; Build</a>
+          <a class="btn ghost" href="docs.html">API Documentation</a>
         </div>
       </section>
 
@@ -418,8 +527,8 @@ Search:         <span class="k">SMRUCC.genomics</span>
         <div>
           <strong>GCModeller</strong>
           <p>中國 · 桂林 | GuiLin, China</p>
-          <p>genomics CAD (Computer Assistant Design) Modeller System — an open-source systems biology platform
-            implemented from scratch in .NET.</p>
+          <p>genomics CAD (Computer Assistant Design) Modeller System — an open-source .NET / R# workbench for
+            bioinformatics, systems biology, and molecular modelling.</p>
         </div>
       </div>
       <nav class="foot-links">
@@ -439,7 +548,7 @@ Search:         <span class="k">SMRUCC.genomics</span>
       </div>
     </div>
     <div class="wrap foot-legal">
-      <span>© 2026 SMRUCC · GPL-3.0 open source</span>
+      <span>© 2026 SMRUCC · GPL-3.0-or-later open source</span>
       <span class="mono">doi: 10.5281/zenodo.159947</span>
     </div>
   </footer>

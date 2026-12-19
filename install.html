@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <meta name="description"
-    content="Install GCModeller: pull the xieguigang/gcmodeller-env Docker image and drive the system with R# scripts." />
+    content="Install GCModeller from source or consume published NuGet packages: .NET 10 prerequisites, solution build commands, and an R# workflow example." />
   <title>Install — GCModeller</title>
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,54 +44,101 @@
         <div class="kicker">Get Started</div>
         <h1>Install GCModeller</h1>
         <p class="lead">
-          GCModeller runs as a program distribution inside an <strong>Ubuntu Linux Docker container</strong>
-          and is driven through <strong>R# scripting</strong>: R# code imports the GCModeller library modules
-          and wires them into complete workflows. One pull, and the whole environment is on your machine.
+          GCModeller is developed as a <strong>.NET 10</strong> source repository and is driven through
+          <strong>R# scripting</strong>. Build the libraries and R# host from source, or consume the compiled
+          <span class="mono-inline">SMRUCC.genomics.*</span> libraries from NuGet, then import API kits such as
+          <span class="mono-inline">seqtoolkit</span>, <span class="mono-inline">gseakit</span> and
+          <span class="mono-inline">molecular_kit</span> to assemble workflows in code.
         </p>
       </div>
 
       <!-- resource cards -->
-      <div class="grid c3" style="margin-top:44px;">
+      <div class="grid c4" style="margin-top:44px;">
         <a class="card link" href="https://github.com/SMRUCC/GCModeller" target="_blank" rel="noopener">
           <div class="ic">⌥</div>
           <h3>GitHub Repository</h3>
-          <p>Full source code, releases and issue tracker for the SMRUCC/GCModeller project.</p>
+          <p>Full source code, solution files, demo scripts, releases and issue tracker for SMRUCC/GCModeller.</p>
           <span class="go mono">github.com/SMRUCC/GCModeller ↗</span>
         </a>
-        <a class="card link" href="https://hub.docker.com/r/xieguigang/gcmodeller-env/tags" target="_blank"
+        <a class="card link" href="https://nuget.scibasic.net/tags.html?tag=gcmodeller" target="_blank"
           rel="noopener">
-          <div class="ic">◇</div>
-          <h3>Docker Hub Image</h3>
-          <p>Browse all tagged versions of the <span class="mono-inline">gcmodeller-env</span> environment image.</p>
-          <span class="go mono">hub.docker.com/r/xieguigang/gcmodeller-env ↗</span>
+          <div class="ic">◈</div>
+          <h3>NuGet Packages</h3>
+          <p>Compiled <span class="mono-inline">SMRUCC.genomics.*</span> DLL libraries published on the sciBASIC NuGet
+            server.</p>
+          <span class="go mono">nuget.scibasic.net · gcmodeller ↗</span>
+        </a>
+        <a class="card link" href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank" rel="noopener">
+          <div class="ic">◆</div>
+          <h3>.NET 10 SDK</h3>
+          <p>Download the SDK used by the primary solution, CLI front ends and R# host applications.</p>
+          <span class="go mono">dotnet.microsoft.com · .NET 10 ↗</span>
         </a>
         <a class="card link" href="https://gcmodeller.org/vignettes/index.html" target="_blank" rel="noopener">
           <div class="ic">▣</div>
           <h3>R# Vignettes</h3>
-          <p>The function reference for every GCModeller module — parameters and runnable examples.</p>
+          <p>Function reference pages for the documented GCModeller API kits, with signatures and examples.</p>
           <span class="go mono">gcmodeller.org/vignettes ↗</span>
         </a>
+      </div>
+
+      <div class="note" style="margin-top:34px;">
+        <span class="n-ic">i</span>
+        <span>
+          <strong>Using compiled libraries in .NET?</strong> GCModeller is developed on the sciBASIC.NET framework,
+          and its <span class="mono-inline">SMRUCC.genomics.*</span> packages are distributed through the
+          <a href="https://nuget.scibasic.net/tags.html?tag=gcmodeller" target="_blank" rel="noopener">gcmodeller NuGet
+            feed</a>. Feed registration and install commands are in the
+          <a href="development.html#nuget-packages">NuGet packages section</a> of the development guide.
+        </span>
       </div>
 
       <!-- steps -->
       <section class="sec" style="margin-top:76px;">
         <div class="sec-head">
           <span class="sec-num">01</span>
-          <h2>Pull the container image</h2>
+          <h2>Prepare the source tree</h2>
         </div>
-        <div class="code">
+        <div class="grid c3" style="margin-top:34px;">
+          <div class="card">
+            <div class="ic">◆</div>
+            <h3>.NET 10 SDK</h3>
+            <p>The primary <span class="mono-inline">src/GCModeller.slnx</span> solution targets
+              <span class="mono-inline">net10.0</span>; some projects also target
+              <span class="mono-inline">net10.0-windows</span>. A compatible MSBuild or Visual Studio
+              installation works as well.</p>
+          </div>
+          <div class="card">
+            <div class="ic">◇</div>
+            <h3>Git submodules</h3>
+            <p>GCModeller uses submodules. In particular, <span class="mono-inline">src/R-sharp</span> provides the
+              R# language host and runtime, while <span class="mono-inline">src/runtime</span> contains shared
+              runtime components.</p>
+          </div>
+          <div class="card">
+            <div class="ic">◈</div>
+            <h3>Companion checkout</h3>
+            <p>Building the full primary solution expects the
+              <span class="mono-inline">Microsoft.VisualBasic.Drawing</span> repository beside GCModeller — for
+              example, sibling folders under the same parent directory.</p>
+          </div>
+        </div>
+        <div class="code" style="margin-top:34px;">
           <div class="code-bar"><span class="tb r"></span><span class="tb y"></span><span class="tb g"></span><span
-              class="code-title">terminal — bash</span></div>
-          <pre><code><span class="p">$</span> docker pull xieguigang/gcmodeller-env</code></pre>
+              class="code-title">terminal — clone with submodules</span></div>
+          <pre><code><span class="p">$</span> git clone --recurse-submodules https://github.com/SMRUCC/GCModeller.git
+<span class="p">$</span> cd GCModeller
+
+<span class="c"># arrange the companion repository as a sibling before building the full solution:</span>
+<span class="c">#   &lt;workspace&gt;/GCModeller/</span>
+<span class="c">#   &lt;workspace&gt;/Microsoft.VisualBasic.Drawing/</span></code></pre>
         </div>
         <div class="prose">
           <p>
-            The <span class="mono-inline">xieguigang/gcmodeller-env</span> image bundles the Linux toolchain that
-            GCModeller drives, including the <strong>MEME suite</strong> for motif analysis and
-            <strong>Mothur</strong> for OTU construction, on top of the GCModeller runtime and its R#
-            script environment. All tagged versions are listed on the
-            <a href="https://hub.docker.com/r/xieguigang/gcmodeller-env/tags" target="_blank" rel="noopener">Docker Hub
-              tags page</a>.
+            The repository is research software and some modules are optional. Older projects under
+            <span class="mono-inline">src/GCModeller/CLI_tools</span> still use legacy .NET Framework 4.8
+            project files and are built separately with the corresponding targeting packs. The primary solution
+            covers the modern .NET 10 libraries and tools.
           </p>
         </div>
       </section>
@@ -99,20 +146,23 @@
       <section class="sec">
         <div class="sec-head">
           <span class="sec-num">02</span>
-          <h2>Start a workspace container</h2>
+          <h2>Build the libraries and R# host</h2>
         </div>
         <div class="code">
           <div class="code-bar"><span class="tb r"></span><span class="tb y"></span><span class="tb g"></span><span
-              class="code-title">terminal — bash</span></div>
-          <pre><code><span class="p">$</span> mkdir work
-<span class="p">$</span> docker run -it --rm -v "$PWD/work:/workspace" xieguigang/gcmodeller-env</code></pre>
+              class="code-title">terminal — PowerShell / bash</span></div>
+          <pre><code><span class="c"># from the repository root</span>
+<span class="p">$</span> dotnet build src/GCModeller.slnx -c Rsharp_app_release -p:Platform=x64
+
+<span class="c"># refresh the R# host and runtime base assemblies after changing src/R-sharp or shared runtime code</span>
+<span class="p">$</span> dotnet build src/R-sharp/R_system.NET5.slnx -c Rsharp_app_release -p:Platform=x64</code></pre>
         </div>
         <div class="prose">
           <p>
-            This opens an interactive Ubuntu Linux session with your local
-            <span class="mono-inline">work/</span> folder mounted at <span class="mono-inline">/workspace</span>.
-            Files written there persist on the host after the container exits. For long-running
-            analyses, run the container detached (<span class="mono-inline">-d</span>) and attach as needed.
+            The built R# host applications are placed under <span class="mono-inline">src/R-sharp/App/net10.0</span>
+            and include <span class="mono-inline">R#.exe</span> and <span class="mono-inline">Rscript.exe</span>.
+            The second command is only needed when you modify the R# host or the shared runtime base libraries;
+            for normal script development, rebuilding the primary solution is enough.
           </p>
         </div>
       </section>
@@ -120,25 +170,52 @@
       <section class="sec">
         <div class="sec-head">
           <span class="sec-num">03</span>
-          <h2>Script your workflow in R#</h2>
+          <h2>Run an R# workflow</h2>
         </div>
         <div class="code">
           <div class="code-bar"><span class="tb r"></span><span class="tb y"></span><span class="tb g"></span><span
-              class="code-title">workflow.R — R# script (illustrative)</span></div>
-          <pre><code><span class="c"># R# scripting: GCModeller modules are imported as libraries</span>
-<span class="k">imports</span> <span class="s">"genomics"</span> <span class="k">from</span> <span class="s">"gcmodeller"</span>;
+              class="code-title">sequenceLogo.R — minimal example from test/demo/</span></div>
+          <pre><code><span class="c"># import sequence-pattern and FASTA modules from the seqtoolkit API kit</span>
+<span class="k">imports</span> <span class="s">"bioseq.patterns"</span> <span class="k">from</span> <span class="s">"seqtoolkit"</span>;
+<span class="k">imports</span> <span class="s">"bioseq.fasta"</span> <span class="k">from</span> <span class="s">"seqtoolkit"</span>;
 
-<span class="c"># annotate a genome, then feed the result downstream —</span>
-<span class="c"># every stage of the workflow is a scriptable function call</span>
-<span class="k">let</span> ORFs  <span class="o">=</span> <span class="f">prodigal</span>(<span class="s">"/workspace/genome.fna"</span>);
-<span class="f">print</span>(ORFs);</code></pre>
+<span class="c"># read named options from the command line</span>
+<span class="k">let</span> seq.fasta = ?<span class="s">"--seq"</span> || <span class="f">stop</span>(<span class="s">"No sequence data provided!"</span>);
+<span class="k">let</span> logo.png = ?<span class="s">"--save"</span> || <span class="s">`${seq.fasta}-seqlogo.png`</span>;
+<span class="k">let</span> title = ?<span class="s">"--title"</span> || <span class="f">basename</span>(seq.fasta);
+
+<span class="c"># align the FASTA sequences and draw the sequence logo</span>
+<span class="k">let</span> msa = seq.fasta
+|&gt; <span class="f">read.fasta</span>
+|&gt; <span class="f">MSA.of</span>
+;
+
+<span class="f">bitmap</span>(<span class="k">file</span> = logo.png) {
+    <span class="f">plot.seqLogo</span>(msa, title);
+}</code></pre>
         </div>
         <div class="prose">
           <p>
-            The snippet above is <strong>illustrative</strong> — the exact module and function names, together
-            with their parameters and runnable examples, are documented module by module in the
-            <a href="https://gcmodeller.org/vignettes/index.html" target="_blank" rel="noopener">R# vignettes</a>,
-            which serve as the complete API reference for scripting GCModeller.
+            The snippet is adapted from the real demo script
+            <span class="mono-inline">test/demo/sequenceLogo.R</span>, which also writes the alignment as JSON.
+            Each imported module exposes functions from the <span class="mono-inline">seqtoolkit</span> library;
+            the full exported surface is listed in the
+            <a href="https://gcmodeller.org/vignettes/index.html" target="_blank" rel="noopener">R# vignettes</a>.
+          </p>
+        </div>
+        <div class="code">
+          <div class="code-bar"><span class="tb r"></span><span class="tb y"></span><span class="tb g"></span><span
+              class="code-title">terminal — run from the R# host directory</span></div>
+          <pre><code><span class="p">$</span> cd src/R-sharp/App/net10.0
+<span class="p">$</span> ./R#.exe ../../../../test/demo/sequenceLogo.R --attach ../../../.. --debug=none --seq ../../../../test/demo/LexA.fasta --save LexA.png --title "LexA"</code></pre>
+        </div>
+        <div class="prose">
+          <p>
+            Start the host from <span class="mono-inline">src/R-sharp/App/net10.0</span> so its runtime
+            configuration and native libraries resolve correctly. <span class="mono-inline">--attach</span> takes
+            the R# package root directory — in this checkout the repository root, not the
+            <span class="mono-inline">assembly</span> folder. Multiple packages can be separated with
+            <span class="mono-inline">;</span>.
           </p>
         </div>
       </section>
@@ -147,32 +224,42 @@
       <section class="sec">
         <div class="sec-head">
           <span class="sec-num">04</span>
-          <h2>Requirements &amp; notes</h2>
+          <h2>Optional dependencies &amp; notes</h2>
         </div>
         <div class="grid c3" style="margin-top:34px;">
           <div class="card">
             <div class="ic">◆</div>
-            <h3>Docker 20.10+</h3>
-            <p>Runs on Linux servers natively, and on macOS or Windows through Docker Desktop. No other runtime
-              dependency is required on the host.</p>
+            <h3>External programs</h3>
+            <p>Adapters under <span class="mono-inline">src/interops</span> can call BLAST+, DIAMOND, HMMER, MEME
+              Suite, Circos, Cytoscape and PHYLIP. These tools must be installed separately only for the workflows
+              that use them.</p>
           </div>
           <div class="card">
             <div class="ic">◇</div>
-            <h3>Ubuntu Linux container</h3>
-            <p>GCModeller is developed and shipped as an Ubuntu Linux program distribution; the container guarantees a
-              consistent environment on every machine.</p>
+            <h3>R &amp; Bioconductor</h3>
+            <p>Some R-backed utilities, comparison tests and legacy workflows expect GNU R or Bioconductor packages.
+              The managed .NET algorithms and R# host do not require a GNU R installation.</p>
           </div>
           <div class="card">
             <div class="ic">◈</div>
-            <h3>Open source · GPL-3.0</h3>
-            <p>Source code is public at GitHub. Some GCModeller features require these Linux tools even when the host
-              runs Windows — the container is the recommended way to run everything.</p>
+            <h3>Model weights &amp; data</h3>
+            <p>Structural and enzyme-model workflows such as AlphaFold3 and CataPro require externally supplied
+              weights or encoders. Reference databases and large fixtures are also user-supplied resources.</p>
           </div>
         </div>
+        <div class="note" style="margin-top:34px;">
+          <span class="n-ic">i</span>
+          <span>
+            GCModeller is research software under active development. Interfaces, file formats and module
+            organization may change between versions, and component maturity varies. Check the
+            <a href="docs.html">documentation guide</a> for API reference entry points and the
+            <a href="development.html">development guide</a> for extending the codebase.
+          </span>
+        </div>
         <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:46px;">
-          <a class="btn" href="https://github.com/SMRUCC/GCModeller" target="_blank" rel="noopener">Star on GitHub <span
-              class="arr">↗</span></a>
-          <a class="btn ghost" href="docs.html">Next: the Documentation <span class="arr">→</span></a>
+          <a class="btn" href="docs.html">Next: Documentation <span class="arr">→</span></a>
+          <a class="btn ghost" href="https://github.com/SMRUCC/GCModeller" target="_blank" rel="noopener">GitHub
+            Repository <span class="arr">↗</span></a>
         </div>
       </section>
 
@@ -186,8 +273,8 @@
         <div>
           <strong>GCModeller</strong>
           <p>中國 · 桂林 | GuiLin, China</p>
-          <p>genomics CAD (Computer Assistant Design) Modeller System — an open-source systems biology platform
-            implemented from scratch in .NET.</p>
+          <p>genomics CAD (Computer Assistant Design) Modeller System — an open-source .NET / R# workbench for
+            bioinformatics, systems biology, and molecular modelling.</p>
         </div>
       </div>
       <nav class="foot-links">
@@ -207,7 +294,7 @@
       </div>
     </div>
     <div class="wrap foot-legal">
-      <span>© 2026 SMRUCC · GPL-3.0 open source</span>
+      <span>© 2026 SMRUCC · GPL-3.0-or-later open source</span>
       <span class="mono">doi: 10.5281/zenodo.159947</span>
     </div>
   </footer>
