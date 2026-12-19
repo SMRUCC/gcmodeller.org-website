@@ -9319,6 +9319,12 @@
       1790107539
     ]
   },
+  "https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/GCModeller/ModellingEngine/Model/IDataRegistry.html": {
+    "md5": "e11778c76b967f89053e05430c580e26",
+    "timestamp": [
+      1797688650
+    ]
+  },
   "https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/GCModeller/Workbench/ExperimentDesigner/Contrast/ContrastSpec.html": {
     "md5": "dc46bcf977e8dfa96738fc89c1f866dd",
     "timestamp": [
@@ -10956,6 +10962,12 @@
     "md5": "a7745da40146076a45f097a3743854d4",
     "timestamp": [
       1797685605
+    ]
+  },
+  "https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/MoleculeKit/AlphaFold3/Af3StructureComparison.html": {
+    "md5": "a1270ae3c2da12e2e0a7591c2d3cf9f9",
+    "timestamp": [
+      1797688650
     ]
   },
   "https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/MoleculeKit/AlphaFold3/Ccd/StandardProteinCcd.html": {
@@ -15364,9 +15376,10 @@
     ]
   },
   "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_compare_pdb.html": {
-    "md5": "c7a75da14732a5caa074df5d434131a4",
+    "md5": "bfa1c411dad60503f2d52260d69cd367",
     "timestamp": [
-      1797685605
+      1797685605,
+      1797688650
     ]
   },
   "https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_download_alphafold_model.html": {
@@ -19345,12 +19358,13 @@
     ]
   },
   "https://gcmodeller.org/vignettes/vcellkit/modeller.html": {
-    "md5": "af54183b09983f3b79dee33b388a4c66",
+    "md5": "565e6f712922e8bfee7d8cd06e02d5e3",
     "timestamp": [
       1788097339,
       1790107539,
       1790642359,
-      1793403782
+      1793403782,
+      1797688650
     ]
   },
   "https://gcmodeller.org/vignettes/vcellkit/modeller/apply.kinetics.html": {
@@ -19393,6 +19407,12 @@
     "md5": "cdc84f3b748d11240f25a1334730ae13",
     "timestamp": [
       1788097339
+    ]
+  },
+  "https://gcmodeller.org/vignettes/vcellkit/modeller/load_data.html": {
+    "md5": "986f36b4d844e7b146397b2caca6d430",
+    "timestamp": [
+      1797688650
     ]
   },
   "https://gcmodeller.org/vignettes/vcellkit/modeller/read.json_model.html": {

@@ -80,6 +80,12 @@
     <priority>0.77</priority>
   </url>
   <url>
+    <loc>https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_compare_pdb.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.77</priority>
+  </url>
+  <url>
     <loc>https://gcmodeller.org/vignettes/molecular_kit/CataPro/catapro_features.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>hourly</changefreq>
@@ -476,6 +482,12 @@
     <priority>0.71</priority>
   </url>
   <url>
+    <loc>https://gcmodeller.org/vignettes/vcellkit/modeller.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.71</priority>
+  </url>
+  <url>
     <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Analysis/CataPro/Models/Official/OfficialKineticHead.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
@@ -671,12 +683,6 @@
     <loc>https://gcmodeller.org/vignettes/TRNtoolkit/miRNA.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.68</priority>
-  </url>
-  <url>
-    <loc>https://gcmodeller.org/vignettes/vcellkit/modeller.html</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>0.68</priority>
   </url>
   <url>
@@ -1070,12 +1076,6 @@
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://gcmodeller.org/vignettes/clr/molecular_kit/Af3StructureComparison.html</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
     <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/Model/Network/Regulons/ARACNE/AracneNetwork.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -1149,12 +1149,6 @@
   </url>
   <url>
     <loc>https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_ccd_table.html</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://gcmodeller.org/vignettes/molecular_kit/alphafold3/af3_compare_pdb.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.65</priority>
@@ -1529,6 +1523,12 @@
     <loc>https://gcmodeller.org/vignettes/vcellkit/debugger.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/vcellkit/modeller/load_data.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
@@ -2066,12 +2066,6 @@
     <priority>0.62</priority>
   </url>
   <url>
-    <loc>https://gcmodeller.org/vignettes/biosystem/FuzzyGene/load_fuzzygene.html</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.62</priority>
-  </url>
-  <url>
     <loc>https://gcmodeller.org/vignettes/biosystem/FuzzyGene/save_fuzzygene.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -2265,6 +2259,12 @@
   </url>
   <url>
     <loc>https://gcmodeller.org/vignettes/clr/Microsoft/VisualBasic/Math/LinearAlgebra/Matrix/Compressed/CsrMatrix.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.62</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/clr/molecular_kit/Af3StructureComparison.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.62</priority>
@@ -2613,6 +2613,12 @@
   </url>
   <url>
     <loc>https://gcmodeller.org/vignettes/biosystem/bnlearn/save_prior.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.61</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/biosystem/FuzzyGene/load_fuzzygene.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.61</priority>
@@ -3290,6 +3296,12 @@
     <priority>0.60</priority>
   </url>
   <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/MoleculeKit/AlphaFold3/Af3StructureComparison.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.60</priority>
+  </url>
+  <url>
     <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/SequenceModel/FASTA/FastaSeq.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
@@ -3789,6 +3801,12 @@
   </url>
   <url>
     <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/GCModeller/ModellingEngine/IO/vcXML/vcMedium.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.59</priority>
+  </url>
+  <url>
+    <loc>https://gcmodeller.org/vignettes/clr/SMRUCC/genomics/GCModeller/ModellingEngine/Model/IDataRegistry.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.59</priority>
